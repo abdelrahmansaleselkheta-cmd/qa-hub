@@ -105,7 +105,7 @@
           );
           if (r.ok) return await r.json();
         } catch {}
-        const r = await fetch('./latest.json?t=' + ts, { cache: 'no-store' });
+        const r = await fetch('/qa-hub/latest.json?t=' + ts, { cache: 'no-store' });
         if (!r.ok) throw new Error('تعذر قراءة ملف الرابط');
         return await r.json();
       }
@@ -118,7 +118,15 @@
         metaEl.textContent = url + (data.updated_at ? ' • ' + data.updated_at : '');
         actionsEl.style.display = 'block';
         actionsEl.innerHTML = '<a class="btn" href="' + url + '">فتح سيستم الكواليتي الآن</a>';
-        window.location.replace(url);
+        const T = window.QA_TEAM || null;
+        let target = url.replace(/\/+$/, '') + '/';
+        if (T && T.u) {
+          target += '?u=' + encodeURIComponent(T.u) + '&team=' + encodeURIComponent(T.name || '');
+        } else if (window.location.search) {
+          target += window.location.search;
+        }
+        actionsEl.innerHTML = '<a class="btn" href="' + target + '">فتح سيستم الكواليتي الآن</a>';
+        window.location.replace(target);
       } catch (err) {
         spinnerEl.style.display = 'none';
         statusEl.innerHTML = '<span class="err">' + (err.message || 'تعذر الوصول للرابط النشط') + '</span>';
