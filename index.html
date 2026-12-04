@@ -122,8 +122,8 @@
         let target = url.replace(/\/+$/, '') + '/';
         if (T && T.u) {
           target += '?u=' + encodeURIComponent(T.u) + '&team=' + encodeURIComponent(T.name || '');
-        } else if (window.location.search) {
-          target += window.location.search;
+        } else {
+          target += '?admin=1';
         }
         actionsEl.innerHTML = '<a class="btn" href="' + target + '">فتح سيستم الكواليتي الآن</a>';
         window.location.replace(target);
